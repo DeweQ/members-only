@@ -1,4 +1,7 @@
 <% @posts.each do |post| %>
-  <p> <%= post.title %> </p>
-  <p></p>
+  <div class="post-box">
+    <div class="post-title"> <h2> <%= post.title %> </h2> </div>
+    <div class="post-body"> <%= post.body%> </div>
+    <% if user_signed_in? then%> <div class="post-author">author: <%= post.user.username %> </div> <% end %>
+  </div>
 <% end %>

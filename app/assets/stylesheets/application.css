@@ -8,3 +8,14 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+ .post-box {
+    border: 1px solid black;
+    margin: 10px;
+    background-color: aliceblue;
+ }
+
+ .nav-bar {
+   border: 1px solid black;
+   background-color: aquamarine;
+ }
