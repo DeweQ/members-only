@@ -1,4 +1,5 @@
 class PostsController < ApplicationController
+    before_action :authenticate_user!, only: [ :new, :create ]
     def new
         @post = Post.new
     end
@@ -6,11 +7,11 @@ class PostsController < ApplicationController
     def create
         @post = current_user.posts.build(post_params)
         if @post.save
-            flash[:success] = "Successfuly created post"
+            flash[:success] = "Successfully created post"
             redirect_to posts_path
-        else 
+        else
             flash.now[:error]="Something went wrong"
-            render :new, status: 
+            render :new, status:
         end
     end
 
@@ -20,6 +21,6 @@ class PostsController < ApplicationController
 
     private
     def post_params
-        params.expect(:post [:title, :body])
+        params.expect(post: [ :title, :body ])
     end
 end
