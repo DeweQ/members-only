@@ -70,23 +70,25 @@ body {
   gap: 10px;
 }
 
-.nav-bar li,
-input[type="submit"] {
+.action-button {
   padding: 5px 20px;
   background-color: var(--primary);
   border: 1px solid var(--border-muted);
   border-top: 1px solid var(--highlight);
   border-radius: 15px;
+  color: var(--text);
+  font-size: 1em;
+  text-decoration: none;
 }
 
-input[type="submit"] {
+/* input[type="submit"] {
   background-color: inherit;
   border: none;
   outline: none;
   font: inherit;
   padding: 0;
   color: inherit;
-}
+} */
 
 .nav-bar a {
   text-decoration: none;
