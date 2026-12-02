@@ -9,13 +9,101 @@
  * Consider organizing styles into separate files for maintainability.
  */
 
- .post-box {
-    border: 1px solid black;
-    margin: 10px;
-    background-color: aliceblue;
- }
+body {
+  --bg-dark: oklch(0.1 0.025 264);
+  --bg: oklch(0.15 0.025 264);
+  --bg-light: oklch(0.2 0.025 264);
+  --text: oklch(0.96 0.05 264);
+  --text-muted: oklch(0.76 0.05 264);
+  --highlight: oklch(0.5 0.05 264);
+  --border: oklch(0.4 0.05 264);
+  --border-muted: oklch(0.3 0.05 264);
+  --primary: oklch(0.76 0.1 264);
+  --secondary: oklch(0.76 0.1 84);
+  --danger: oklch(0.7 0.05 30);
+  --warning: oklch(0.7 0.05 100);
+  --success: oklch(0.7 0.05 160);
+  --info: oklch(0.7 0.05 260);
+  background-color: var(--bg-dark);
+  color: var(--text);
+  padding: 0px 20px;
+  margin: 0;
+}
 
- .nav-bar {
-   border: 1px solid black;
-   background-color: aquamarine;
- }
+.post-box {
+  border: 1px solid var(--border);
+  margin: 10px 0px;
+  background-color: var(--bg);
+  /* padding: 0 20px; */
+  display: grid;
+  grid-template-areas:
+    "title title"
+    "body author";
+  justify-content: space-between;
+}
+
+.post-box * {
+  padding: 5px 20px;
+}
+
+.post-box .post-title {
+  background-color: var(--bg-light);
+  font-size: 2rem;
+  grid-area: title;
+}
+
+.post-box>.post-body {
+  color: var(--text-muted);
+}
+
+.nav-bar {
+  border: 1px solid black;
+  background-color: var(--bg-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-bar ul {
+  list-style: none;
+  display: flex;
+  gap: 10px;
+}
+
+.nav-bar li,
+input[type="submit"] {
+  padding: 5px 20px;
+  background-color: var(--primary);
+  border: 1px solid var(--border-muted);
+  border-top: 1px solid var(--highlight);
+  border-radius: 15px;
+}
+
+input[type="submit"] {
+  background-color: inherit;
+  border: none;
+  outline: none;
+  font: inherit;
+  padding: 0;
+  color: inherit;
+}
+
+.nav-bar a {
+  text-decoration: none;
+}
+
+.nav-bar a:visited {
+  color: inherit;
+}
+
+.nav-bar a:hover {
+  cursor: default;
+}
+
+.nav-bar .welcome {
+  margin-right: 5%;
+}
+
+.nav-bar span {
+  font-weight: 900;
+}

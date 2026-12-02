@@ -10,8 +10,8 @@ class PostsController < ApplicationController
             flash[:success] = "Successfully created post"
             redirect_to posts_path
         else
-            flash.now[:error]="Something went wrong"
-            render :new, status:
+            # flash.now[:error] = "Error have occurred"
+            render :new, status: :unprocessable_entity
         end
     end
 
