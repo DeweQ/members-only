@@ -30,6 +30,36 @@ body {
   margin: 0;
 }
 
+.content-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.content-container form {
+  align-self: center;
+}
+
+.content-container form .checkbox {
+  display: flex;
+  gap: 10%;
+}
+
+.post-form {
+  min-width: 600px;
+  display: flex;
+  flex-direction: column;
+  justify-content: stretch;
+}
+
+.post-form input:not(.action-button),
+.post-form textarea {
+  min-width: 600px;
+}
+
+.post-form textarea {
+  height: 360px;
+}
+
 .post-box {
   border: 1px solid var(--border);
   margin: 10px 0px;

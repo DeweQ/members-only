@@ -25,14 +25,16 @@
           <li>Home</li>
         <%end%>
         <% if user_signed_in? then %>
-          <%= link_to new_post_path, class: "action-button" do %> 
+          <%= link_to new_post_path, class: "action-button" do %>
             <li>New post</li>
           <%end%>
           <%= form_with url: destroy_user_session_path, method: :delete do |f|%>
             <li><%= f.submit "Log out", class: "action-button"%></li>
           <%end%>
         <% else %>
-          <%= link_to new_user_session_path, class: "action-button" do%><li>Log in</li><%end%>
+          <%= link_to new_user_session_path, class: "action-button" do%>
+            <li>Log in</li>
+          <%end%>
         <% end %>
       </ul>
       <div class="welcome">
@@ -46,6 +48,8 @@
     <% flash.each do |name, msg| -%>
       <%= content_tag :div, msg, class: name %>
     <% end -%>
-    <%= yield %>
+    <div class="content-container">
+      <%= yield %>
+    </div>
   </body>
 </html>

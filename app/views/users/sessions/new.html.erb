@@ -12,7 +12,7 @@
   </div>
 
   <% if devise_mapping.rememberable? %>
-    <div class="field">
+    <div class="checkbox">
       <p><%= f.check_box :remember_me %></p>
       <p><%= f.label :remember_me %></p>
     </div>
@@ -21,6 +21,6 @@
   <div>
     <%= f.submit "Log in", class: "action-button" %>
   </div>
+<%= render "users/shared/links" %>
 <% end %>
 
-<%= render "users/shared/links" %>

@@ -1,14 +1,15 @@
-<% render "devise/shared/error_messages", resource: @post%>
-<%= form_with model: @post do |f|%>
+<% render "users/shared/error_messages", resource: @post%>
+<%= form_with model: @post, class: "post-form"  do |f|%>
   <div class="field">
     <p><%= f.label :title %></p>
     <p><%= f.text_field :title, autofocus: true%> </p>
   </div>
   <div class="field">
     <p><%= f.label :body %></p>
-    <p><%= f.text_area :body%> </p>
+    <p><%= f.text_area :body, class: "post-text-area"%></p>
+
   </div>
   <div class="actions">
-    <%= f.submit "Create"%>
+    <%= f.submit "Create", class: "action-button"%>
   </div>
 <%end%>
